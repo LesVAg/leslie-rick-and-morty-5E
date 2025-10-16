@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Caja padre con tres cajas hijas">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segundo Parcial</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class = "Shadow">
+        <div class="container-logo">
+            <img src="assets/images.jpg" alt="" >
+        </div>
+        <div>
+             <button id = "btn-load-mode" > Dark mode </button>
+        </div>
+    </header>
+
+    <section class="main-container">
+        <p> Active Teory Team</p>
+        <h1>Rick and Morty</h1>
+        <span> Television y film / Noninee</span>
+    </section>
+    <div class="search">
+        <input class="shadow" type="text" placeholder="Buscar personaje">
+        <button> Buscar</button>
+
+
+    </div>
+    <section id="personajes">
+    </section>
+
+
+
+    <div>
+        <button id="btn-load-more">
+            cargar mas personajes 
+        </button>
+
+    </div>
+
+
+</body>
+<script>
+
+
+    let info_pages=null 
+     function renderLoader() {
+        const contenedor = document. getElementById ('personajes')
+        const loader = document.createElement ('div')
+        loader. setAttribute ('id', 'loader')
+        loader.appendChild(document.createTextNode('Cargando...'))
+        contenedor.appendChild(loader)
+    }
+
+    function hiddenLoader() {
+        const contenedor = document.getElementById('personajes')
+        const loader = document.getElementById('loader')
+        contenedor.removeChild(loader)
+    }
+
+
+
+
+    async function obtener_personajes(){
+        const url = "https://rickandmortyapi.com/api/character";
+        renderLoader()
+        const response = await fetch(url) //pide y espera
+            .then(res => res.json())
+            .catch(err => console.log(err));
+            const personajes= response.results; ////grda inf pag y list
+            info_pages = response?.info  //evita errores
+            console.log('variable response', info_pages);  
+            const contenedor=document.getElementById('personajes') //donde
+            personajes.forEach((Element)=> { 
+                const contenedor_personajes = document.createElement('div'); //caja
+                const img= document.createElement('img'); //crea una imagen vacía.
+                img.src= Element.image //asign
+                contenedor_personajes.appendChild(img ) 
+                contenedor.appendChild(contenedor_personajes)
+
+                
+            });
+         hiddenLoader()
+        
+    }
+    function loadMore(){
+        console.log ('load More'); //cuando la función se ejecute, aparecerá ese texto en la consola del navegador
+    }
+    const btn = document.getElementById('btn-load-more') //guardar boton
+    btn.addEventListener('click ', loadMore) //Cuando alguien haga clic en el boton, ejecuta la función loadMore
+    obtener_personajes();
+
+
+const darkModeButton = document.getElementById ('btn-load-mode'); //Busca el botón del modo oscuro
+
+
+//sirve para cambiar entre el modo claro y el modo oscuro
+function toggleDarkMode () {
+     document.body.classList.toggle('dark-mode')
+     if (document.body.classList.contains('dark-mode')){
+        darkModeButton.textContent ='modo claro'
+     } else {
+        darkModeButton.textContent ='modo oscuro';
+        
+     }
+}
+
+//toggle → añade o quita la clase dark-mode.
+//contains → comprueba si la clase está puesta.
+//textContent → cambia el texto del botón para que diga lo que hará al pulsarlo.
+
+
+darkModeButton.addEventListener('click', toggleDarkMode) //DarkModeButton Es una variable que representa un botón o elemento de tu página HTML.
+
+
+//response tiene los datos que devuelve la api, el signo ? evita errores si response es nulo o no existe
+//response.info contiene la parte con información general sobre las páginas
+//async sirve para que espera la funcion
+//await sirve para saber en que punto deja de esperar (deben de ir juntos)
+
+</script>
+</html>
+
+
+
